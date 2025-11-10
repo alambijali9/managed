@@ -25,6 +25,15 @@ module "configpromo_storage" {
 module "role_assignment" {
   source = "../../modules/role-assighmnet"
 
+  rbac_policies = [
+    {
+      display_name = "RedisStorageAccountReader"
+      role         = "Storage Blob Data contributor"
+      scope        = module.redis_storage.storage_account_id
+      object_id    = data.azurerm_user_assigned_identity.existing_identity.principal_id
+    }
+  ]
+
 
 
   # scope                = module.redis_storage.storage_account_id
